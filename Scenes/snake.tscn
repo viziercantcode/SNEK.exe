@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bdpglvp1h7163"]
+
+[ext_resource type="Script" uid="uid://d0lnuxae55d7" path="res://Scripts/snake.gd" id="1_16tbv"]
+
+[node name="Snake" type="Node2D" unique_id=1582637358]
+script = ExtResource("1_16tbv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1672097398]
+position = Vector2(400, 300)
+position_smoothing_enabled = true
+
+[node name="Label" type="Label" parent="Camera2D" unique_id=801042551]
+offset_left = -67.0
+offset_top = -177.0
+offset_right = 76.0
+offset_bottom = -154.0
+text = "Eat the apples vro "
