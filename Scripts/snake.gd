@@ -5,7 +5,7 @@ extends Line2D
 @export var segment_count: int = 10 
 @export var segment_length: int = 10
 @export var starting_pos := Vector2(0,0)
-@export var speed: float = 200.0
+@export var speed: float = 180.0
 @export var turn_speed: float = 6.0
 @export var show_points: bool = true
 
@@ -53,12 +53,11 @@ func _process(delta: float) -> void:
 			set_point_position(point_index, ahead_point_pos - ((ahead_point_pos - current_point_pos).normalized() * segment_length))
 
 
-
 func grow():
 	# Generate new point at the last second point
 	var tail := get_point_position(0) 
 	
-	add_point(tail, 1)
+	add_point(tail, 0)
 	pending_growth.append(0)
 	
 	# Update existing pending indices

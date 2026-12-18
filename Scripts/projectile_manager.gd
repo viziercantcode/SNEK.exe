@@ -1,4 +1,5 @@
 extends Node2D
+
 const ProjectileScene = preload("res://Scenes/projectile.tscn")
 const MIN_INTERVAL: float = 0.45
 const MAX_INTERVAL: float = 1.1
