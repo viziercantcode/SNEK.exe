@@ -1,84 +1,79 @@
+extends Line2D
 
-extends Node2D
+@onready var camera: Camera2D = $"../Camera2D"
 
-#movement values
-const SPEED: float = 225.0
-const TURN_SPEED: float = 6.0
-const BODY_WIDTH: float = 25.0
-const SEGMENT_SPACING: float = 5.0
-const SEGMENT_COUNT: int = 10 #initial size
+@export var segment_count: int = 10 
+@export var segment_length: int = 10
+@export var starting_pos := Vector2(0,0)
+@export var speed: float = 200.0
+@export var turn_speed: float = 6.0
+@export var show_points: bool = true
 
-var direction: Vector2 = Vector2.RIGHT
-var snake: Array[Vector2] = []
+var direction := Vector2.RIGHT 
+var pending_growth := []
 
-var body_line: Line2D
-var outline: Line2D
-var curve := Curve2D.new()
-var width_curve := Curve.new()
 
-@onready var camera: Camera2D = $Camera2D
+func _ready() -> void:
+	for i in segment_count:
+		add_point(Vector2(starting_pos.x - i * segment_length, starting_pos.y - i * segment_length))
 
-func _ready():
-	for i in range(SEGMENT_COUNT):
-		snake.append(Vector2(400 - i * SEGMENT_SPACING, 300))
+
+func _process(delta: float) -> void:
+	var head_index := get_point_count() - 1
+	var head := get_point_position(head_index)
+	var point_count := get_point_count()
+	var mouse_pos := to_local(get_global_mouse_position())
 	
-	width_curve.add_point(Vector2(0.0, 1.0))
-	width_curve.add_point(Vector2(0.5, 0.8))
-	width_curve.add_point(Vector2(1.0, 0.3))
+	camera.global_position = camera.global_position.lerp(head, 5.0 * delta)
 	
-	outline = create_body_line(BODY_WIDTH + 8.0, Color("#123b20")) #outline col
-	body_line = create_body_line(BODY_WIDTH, Color("#39d353")) #base col
-	
-	outline.width_curve = width_curve
-	body_line.width_curve = width_curve
-
-func _process(delta):
-	camera.global_position = camera.global_position.lerp(snake[0], 5.0 * delta)
-	var target = get_global_mouse_position()
-
-	if snake[0].distance_to(target) > 5.0:
-		var desired = (target - snake[0]).normalized()
-		var turn = clampf(direction.angle_to(desired), -TURN_SPEED * delta, TURN_SPEED * delta)
+	if head.distance_to(mouse_pos) > 5.0:
+		var target := (mouse_pos - head).normalized()
+		var turn := clampf(direction.angle_to(target), -turn_speed * delta, turn_speed * delta)
 		direction = direction.rotated(turn)
-
+		
 	# Move snake head
-	snake[0] += direction * SPEED * delta
+	head += direction * speed * delta
+	set_point_position(head_index, head)
 	
-	for i in range(1, snake.size()):
-		snake[i] = snake[i].move_toward(
-			snake[i - 1],
-			max(0.0, snake[i].distance_to(snake[i - 1]) - SEGMENT_SPACING)
-		)
-	update_body()
+	# Following points movement
+	for point_index in range(point_count - 2, -1, -1):
+		var current_point_pos: Vector2 = get_point_position(point_index)
+		var ahead_point_pos: Vector2 = get_point_position(point_index + 1)
+		
+		# Do not move growing points
+		if point_index in pending_growth:
+			if current_point_pos.distance_to(ahead_point_pos) >= segment_length:
+				pending_growth.erase(point_index)
+			else:
+				continue
+		
+		var offset := ahead_point_pos - current_point_pos
+		
+		if offset.length() > segment_length:
+			set_point_position(point_index, ahead_point_pos - ((ahead_point_pos - current_point_pos).normalized() * segment_length))
 
 
-func update_body():
-	curve.clear_points()
-	for point in snake:
-		curve.add_point(point)
-
-	body_line.clear_points()
-	outline.clear_points()
-	for point in curve.get_baked_points():
-		var local_point = to_local(point)
-		body_line.add_point(local_point)
-		outline.add_point(local_point)
-
-
-func create_body_line(width: float, color: Color) -> Line2D:
-	var line := Line2D.new()
-	line.width = width
-	line.default_color = color
-	line.joint_mode = Line2D.LINE_JOINT_ROUND
-	line.begin_cap_mode = Line2D.LINE_CAP_ROUND
-	line.end_cap_mode = Line2D.LINE_CAP_ROUND
-	line.antialiased = true
-	add_child(line)
-	return line
-
-func get_head_global_position() -> Vector2:
-	return to_global(snake[0])
 
 func grow():
-	var tail_direction = (snake[-1] - snake[-2]).normalized()
-	snake.append(snake[-1] + tail_direction * SEGMENT_SPACING)
+	# Generate new point at the last second point
+	var tail := get_point_position(0) 
+	
+	add_point(tail, 1)
+	pending_growth.append(0)
+	
+	# Update existing pending indices
+	for i in range(pending_growth.size() - 1):
+		pending_growth[i] += 1
+
+
+func get_head_global_position() -> Vector2:
+	return to_global(get_point_position(get_point_count() - 1))
+
+
+func _draw() -> void:
+	if not show_points:
+		return
+		
+	for point_index in get_point_count():
+		var point_position: Vector2 = get_point_position(point_index)
+		draw_circle(point_position, 5, Color.RED)

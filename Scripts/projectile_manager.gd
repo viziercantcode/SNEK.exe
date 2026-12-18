@@ -7,15 +7,18 @@ const AIM_AT_SNAKE_CHANCE: float = 0.4
 const MIN_SPEED: float = 260.0
 const MAX_SPEED: float = 430.0
 
-@export var snake_path: NodePath = NodePath("../Snake") #path.
+@export var snake_path: NodePath = NodePath("../Snake/Line2D") #path.
 
 var rng := RandomNumberGenerator.new()
 var spawn_timer: float
-var snake: Node2D
+var snake: Line2D
+
+
 func _ready():
 	rng.randomize()
 	spawn_timer = rng.randf_range(0.6, 1.4)
-	snake = get_node_or_null(snake_path) as Node2D
+	snake = get_node_or_null(snake_path) as Line2D
+
 
 func _process(delta):
 	spawn_timer -= delta
