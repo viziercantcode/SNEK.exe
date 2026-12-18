@@ -1,10 +1,22 @@
 [gd_scene format=3 uid="uid://c40ppr5fhmeib"]
 
+[ext_resource type="Texture2D" uid="uid://b5tbb8vcarpty" path="res://Assets/bg2.png" id="1_kcpg1"]
 [ext_resource type="PackedScene" uid="uid://bdpglvp1h7163" path="res://Scenes/snake.tscn" id="1_lq7nq"]
 [ext_resource type="Script" uid="uid://qf2guq44evrb" path="res://Scripts/projectile_manager.gd" id="2_projectile_manager"]
 [ext_resource type="PackedScene" uid="uid://50ikwrgq440u" path="res://Scenes/apples.tscn" id="3_apples"]
+[ext_resource type="Script" uid="uid://c74moulwx4di5" path="res://Scripts/laser_manager.gd" id="4_laser_manager"]
 
 [node name="Arena" type="Node2D" unique_id=1623994365]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1649581239]
+visible = false
+repeat_size = Vector2(1152, 648)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=474994484]
+position = Vector2(368.99988, 282.99994)
+scale = Vector2(0.7872506, 0.7872506)
+texture = ExtResource("1_kcpg1")
 
 [node name="Snake" parent="." unique_id=1582637358 instance=ExtResource("1_lq7nq")]
 
@@ -12,3 +24,6 @@
 
 [node name="ProjectileManager" type="Node2D" parent="." unique_id=887334092]
 script = ExtResource("2_projectile_manager")
+
+[node name="LaserManager" type="Node2D" parent="." unique_id=1548143703]
+script = ExtResource("4_laser_manager")
