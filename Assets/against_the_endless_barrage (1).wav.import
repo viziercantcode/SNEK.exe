@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bdp82lc8euftk"
+path="res://.godot/imported/against_the_endless_barrage (1).wav-34a225559340358fea829fe30fd35b97.sample"
+
+[deps]
+
+source_file="res://Assets/against_the_endless_barrage (1).wav"
+dest_files=["res://.godot/imported/against_the_endless_barrage (1).wav-34a225559340358fea829fe30fd35b97.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

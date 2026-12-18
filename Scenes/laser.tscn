@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ctgcrhp3h47m3"]
+
+[ext_resource type="Script" uid="uid://b7corqmysncq3" path="res://Scripts/laser.gd" id="1_laser"]
+[ext_resource type="AudioStream" uid="uid://cl1ek8jgm5ytc" path="res://Assets/laser_charge.wav" id="2_charge"]
+[ext_resource type="AudioStream" uid="uid://p6nnci7yf0l3" path="res://Assets/laser_fire.wav" id="3_fire"]
+
+[node name="Laser" type="Node2D" unique_id=1244908361]
+z_index = 5
+script = ExtResource("1_laser")
+
+[node name="WarningGlow" type="Line2D" parent="." unique_id=2147402264]
+width = 13.0
+default_color = Color(0, 0, 0, 0.35)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="WarningLine" type="Line2D" parent="." unique_id=1731856250]
+width = 3.0
+default_color = Color(0, 0, 0, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="BeamGlow" type="Line2D" parent="." unique_id=71022942]
+visible = false
+modulate = Color(1, 1, 1, 0.6666667)
+width = 28.0
+default_color = Color(0, 0, 0, 0.45)
+antialiased = true
+
+[node name="BeamLine" type="Line2D" parent="." unique_id=1963211834]
+visible = false
+width = 5.0
+default_color = Color(0, 0, 0, 1)
+antialiased = true
+
+[node name="ChargeSound" type="AudioStreamPlayer2D" parent="." unique_id=2111321109]
+stream = ExtResource("2_charge")
+volume_db = -21.06
+pitch_scale = 0.85
+
+[node name="LaserSound" type="AudioStreamPlayer2D" parent="." unique_id=606642270]
+stream = ExtResource("3_fire")
+volume_db = -13.131
+pitch_scale = 0.94
