@@ -3,8 +3,15 @@
 [ext_resource type="Script" uid="uid://cep3muugp6xv3" path="res://Scripts/projectile.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://tvlpefrs0idy" path="res://Assets/projectile1.png" id="2_yr2qt"]
 
-[node name="Projectile" type="Node2D" unique_id=128425705]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yr2qt"]
+size = Vector2(77.5, 35)
+
+[node name="Projectile" type="Area2D" unique_id=1946614423]
 script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=655720147]
 texture = ExtResource("2_yr2qt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1730961893]
+position = Vector2(21.75, -0.5)
+shape = SubResource("RectangleShape2D_yr2qt")

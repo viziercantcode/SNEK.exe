@@ -7,7 +7,6 @@ script = ExtResource("1_16tbv")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1672097398]
 position = Vector2(400, 300)
-position_smoothing_enabled = true
 
 [node name="Label" type="Label" parent="Camera2D" unique_id=801042551]
 offset_left = -67.0

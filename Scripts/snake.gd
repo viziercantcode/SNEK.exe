@@ -14,16 +14,26 @@ var snake: Array[Vector2] = []
 var body_line: Line2D
 var outline: Line2D
 var curve := Curve2D.new()
+var width_curve := Curve.new()
+
 @onready var camera: Camera2D = $Camera2D
 
 func _ready():
 	for i in range(SEGMENT_COUNT):
 		snake.append(Vector2(400 - i * SEGMENT_SPACING, 300))
+	
+	width_curve.add_point(Vector2(0.0, 1.0))
+	width_curve.add_point(Vector2(0.5, 0.8))
+	width_curve.add_point(Vector2(1.0, 0.3))
+	
 	outline = create_body_line(BODY_WIDTH + 8.0, Color("#123b20")) #outline col
 	body_line = create_body_line(BODY_WIDTH, Color("#39d353")) #base col
+	
+	outline.width_curve = width_curve
+	body_line.width_curve = width_curve
 
 func _process(delta):
-	camera.position = snake[0]
+	camera.global_position = camera.global_position.lerp(snake[0], 5.0 * delta)
 	var target = get_global_mouse_position()
 
 	if snake[0].distance_to(target) > 5.0:
