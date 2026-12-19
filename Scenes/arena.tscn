@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://qf2guq44evrb" path="res://Scripts/projectile_manager.gd" id="2_projectile_manager"]
 [ext_resource type="PackedScene" uid="uid://50ikwrgq440u" path="res://Scenes/apples.tscn" id="3_apples"]
 [ext_resource type="Script" uid="uid://c74moulwx4di5" path="res://Scripts/laser_manager.gd" id="4_laser_manager"]
+[ext_resource type="Script" uid="uid://d35l0uag7rgkk" path="res://Scripts/score.gd" id="5_score"]
+[ext_resource type="FontFile" uid="uid://c0kro36eec2f1" path="res://Assets/Robot Crush.ttf" id="6_g2joa"]
 
 [node name="Arena" type="Node2D" unique_id=1623994365]
 
@@ -26,3 +28,15 @@ script = ExtResource("2_projectile_manager")
 
 [node name="LaserManager" type="Node2D" parent="." unique_id=1548143703]
 script = ExtResource("4_laser_manager")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=576174902]
+
+[node name="Score" type="Label" parent="HUD" unique_id=514550631]
+offset_left = 1087.0
+offset_right = 1187.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_g2joa")
+theme_override_font_sizes/font_size = 45
+text = "0"
+script = ExtResource("5_score")

@@ -15,6 +15,7 @@ func _ready() -> void:
 func _process(_delta) -> void:
 	if global_position.distance_to(snake.call("get_head_global_position")) < PICKUP_DISTANCE:
 		snake.call("grow")
+		get_node("../HUD/Score").call("add_apple")
 		move_to_random_spot()
 
 
